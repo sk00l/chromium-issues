@@ -1,0 +1,84 @@
+tracker_id: 157
+page_size: 250
+sort: "seven_day_view_count desc,priority desc,modified_time desc"
+
+# Run each query without a type filter so ordinary Bug records are included.
+# The optional vulnerability-only companion query helps preserve tracker typing.
+queries:
+  - id: origin-boundaries
+    query: '("cross-origin" OR "same-origin" OR "cross-site" OR "same-site" OR origin)'
+    labels: [web-security, origin-boundary]
+  - id: cors-fetch
+    query: '(CORS OR preflight OR "Origin header" OR fetch OR redirect)'
+    labels: [web-security, cors-fetch]
+  - id: fetch-metadata
+    query: '("Sec-Fetch-Site" OR "Sec-Fetch-Mode" OR "Fetch Metadata")'
+    labels: [web-security, fetch-metadata]
+  - id: service-worker
+    query: '("service worker" OR ServiceWorker OR FetchEvent OR navigation-preload)'
+    labels: [web-security, service-worker]
+  - id: navigation
+    query: '(navigation OR redirect OR "frame tree" OR opener OR history)'
+    labels: [navigation]
+  - id: iframe-sandbox
+    query: '(iframe OR sandboxed OR sandbox OR fencedframe OR portal)'
+    labels: [web-security, frame-sandbox]
+  - id: csp-trusted-types
+    query: '(CSP OR "Content Security Policy" OR "Trusted Types" OR sanitizer)'
+    labels: [web-security, csp-dom]
+  - id: url-schemes
+    query: '(blob OR data-url OR filesystem OR javascript-url OR "URL parser" OR scheme)'
+    labels: [web-security, url-schemes]
+  - id: storage-cookies
+    query: '(cookie OR SameSite OR storage OR partitioned OR CHIPS OR StorageAccess)'
+    labels: [web-security, storage-cookies]
+  - id: permissions
+    query: '(permission OR PermissionPolicy OR "Permissions-Policy" OR user-activation)'
+    labels: [permissions]
+  - id: uxss
+    query: '(UXSS OR "universal XSS" OR "script execution" OR DOM clobbering)'
+    labels: [uxss]
+  - id: spoofing-ui
+    query: '(spoofing OR fullscreen OR dialog OR address-bar OR omnibox OR picture-in-picture)'
+    labels: [ui-security]
+  - id: extensions
+    query: '(extension OR WebUI OR chrome-extension OR "privileged page")'
+    labels: [extensions-webui]
+  - id: ipc-sandbox
+    query: '(Mojo OR IPC OR "sandbox escape" OR "renderer compromise" OR broker)'
+    labels: [sandbox-ipc]
+  - id: site-isolation
+    query: '("Site Isolation" OR CORB OR CORP OR COOP OR COEP OR process-lock)'
+    labels: [site-isolation]
+  - id: memory-safety
+    query: '("use after free" OR UAF OR "out of bounds" OR OOB OR overflow OR "type confusion")'
+    labels: [memory-safety]
+  - id: gpu
+    query: '(ANGLE OR Dawn OR WebGPU OR WebGL OR GPU OR shader)'
+    labels: [gpu]
+  - id: media-webrtc
+    query: '(WebRTC OR media OR camera OR microphone OR capture OR codec)'
+    labels: [media-webrtc]
+  - id: auth-identity
+    query: '(WebAuthn OR passkey OR authentication OR credential OR password OR autofill)'
+    labels: [auth-identity]
+  - id: android-webview
+    query: '(Android OR WebView OR intent OR CustomTab)'
+    labels: [android-webview]
+  - id: downloads-files
+    query: '(download OR FileSystemAccess OR file-picker OR attachment OR archive)'
+    labels: [downloads-files]
+  - id: network-protocol
+    query: '(HTTP2 OR HTTP3 OR QUIC OR cache OR proxy OR DNS OR websocket)'
+    labels: [network]
+  - id: races-state
+    query: '(race OR TOCTOU OR stale OR desynchronization OR lifetime)'
+    labels: [state-machine]
+  - id: privacy-leak
+    query: '(leak OR disclosure OR fingerprinting OR side-channel OR history-leak)'
+    labels: [privacy-info-leak]
+
+# Extra focused searches. These overlap intentionally; issue IDs are deduplicated.
+companions:
+  include_vulnerability_typed: true
+  include_open: true
